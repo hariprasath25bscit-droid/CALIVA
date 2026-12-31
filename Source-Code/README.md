@@ -23,7 +23,12 @@ lib/
 │   └── statements_provider.dart  - State management for filters, bookmarks, and tasks
 ├── screens/
 │   ├── calendar_screen.dart  - Monthly calendar grid with events and tasks sections
+│   ├── my_plan_screen.dart   - Progress summary, completion checkboxes, swipe-to-delete undo
 │   └── saved_screen.dart     - Bookmarked cultural events list with instant removal
+├── widgets/
+│   ├── empty_state_widget.dart  - Reusable empty state with icon and helper text
+│   ├── event_card.dart          - Cultural event card widget
+│   └── task_form_sheet.dart     - Modal bottom sheet for adding and editing tasks
 └── services/
     └── local_storage_service.dart  - SharedPreferences persistence
 

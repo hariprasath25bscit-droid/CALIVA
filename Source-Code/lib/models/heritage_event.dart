@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'package:intl/intl.dart';
+import '../../models/task_milestone.dart';
+
 /// Cultural Heritage Event Model
 /// Represents a heritage/cultural event with title, date, region, and associated traditions.
 class HeritageEvent {
@@ -40,6 +44,28 @@ class HeritageEvent {
     required this.traditions,
   });
 
+  /// Formats the event date using intl package patterns.
+  ///
+  /// Returns a human-readable date string based on the [format] parameter:
+  /// - 'full': Full date and time (e.g., "January 1, 2024 at 3:00 PM")
+  /// - 'medium': Medium date format (e.g., "Jan 1, 2024")
+  /// - 'short': Short date format (e.g., "1/1/2024")
+  /// - 'dayOnly': Just the day (e.g., "1")
+  String formatDate({String format = 'medium'}) {
+    switch (format) {
+      case 'full':
+        return DateFormat.yMd().add_jm().format(date);
+      case 'medium':
+        return DateFormat.yMd().format(date);
+      case 'short':
+        return DateFormat.yMd().format(date);
+      case 'dayOnly':
+        return '${date.day}';
+      default:
+        return DateFormat.yMd().format(date);
+    }
+  }
+
   /// Creates a [HeritageEvent] from a [Map] of data.
   ///
   /// The [map] should contain keys matching the field names:
@@ -72,26 +98,6 @@ class HeritageEvent {
       return DateTime.fromMillisecondsSinceEpoch(date is int ? date : date.toInt());
     }
     throw ArgumentError('Cannot parse date from: $date');
-  }
-
-  /// Checks if the event date has passed.
-  ///
-  /// Returns `true` if the event date is before now, `false` otherwise.
-  bool get isDatePast => date.isBefore(DateTime.now());
-
-  /// Returns the season of the event based on the event date.
-  ///
-  /// Northern Hemisphere seasons:
-  /// - Spring: March-May
-  /// - Summer: June-August
-  /// - Autumn: September-November
-  /// - Winter: December-February
-  String get eventSeason {
-    final month = date.month;
-    if (month >= 3 && month <= 5) return 'Spring';
-    if (month >= 6 && month <= 8) return 'Summer';
-    if (month >= 9 && month <= 11) return 'Autumn';
-    return 'Winter';
   }
 
   /// Converts this [HeritageEvent] to a [Map] for storage or transmission.

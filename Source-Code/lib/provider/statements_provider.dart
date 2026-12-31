@@ -300,18 +300,20 @@ class StatementsProvider extends ChangeNotifier {
   /// Saves the current list of bookmarked event IDs as a JSON string to SharedPreferences.
   ///
   /// The list of IDs is encoded as a JSON array and stored under the key
-  /// [_bookmarksKey].
+  /// [bookmarksKey].
   Future<void> _saveBookmarks() async {
-    if (_prefs == null) return;
+    final prefs = _prefs;
+    if (prefs == null) return;
     final jsonString = jsonEncode(_bookmarkedEventIds);
-    await _prefs!.setString(_bookmarksKey, jsonString);
+    await prefs.setString(bookmarksKey, jsonString);
   }
 
   /// Loads the list of bookmarked event IDs from SharedPreferences by decoding
   /// the stored JSON string.
   Future<void> _loadBookmarks() async {
-    if (_prefs == null) return;
-    final jsonString = _prefs!.getString(_bookmarksKey);
+    final prefs = _prefs;
+    if (prefs == null) return;
+    final jsonString = prefs.getString(bookmarksKey);
 
     if (jsonString != null) {
       try {
@@ -332,6 +334,15 @@ class StatementsProvider extends ChangeNotifier {
   // ============================================================
   // Helper Methods
   // ============================================================
+
+  /// Returns all bookmarked [HeritageEvent]s from a provided full event list.
+  List<HeritageEvent> getBookmarkedEvents(List<HeritageEvent> allEvents) {
+    final bookmarkedIds =
+        _bookmarkedEventIds.where((id) => id.isNotEmpty).toSet();
+    return allEvents
+        .where((event) => bookmarkedIds.contains(event.id))
+        .toList();
+  }
 
   /// Checks if there are any bookmarks saved.
   bool get hasBookmarks => _bookmarkedEventIds.isNotEmpty;

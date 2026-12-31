@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 /// Constants for CALIVA Application
 /// Provides global constant values used throughout the application.
 class AppConstants {

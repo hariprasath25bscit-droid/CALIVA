@@ -60,28 +60,31 @@ class _CALIVAHomeState extends State<CALIVAHome>
               hintText: 'Search by title, category, or region',
               prefixIcon: Icon(Icons.search),
             ),
-            onChanged: _provider.searchQuery,
+            onChanged: (value) => _provider.searchQuery = value,
           ),
           const SizedBox(height: 16),
 
           // Category filter
           Wrap(
             spacing: 8.0,
-            children: const [
+            children: [
               FilterChip(
-                label: Text('All'),
+                label: const Text('All'),
                 selected: true,
                 onSelected: (_) {},
               ),
               FilterChip(
-                label: Text('Festival'),
-                onSelected: (_) {}),
+                label: const Text('Festival'),
+                onSelected: (_) {},
+              ),
               FilterChip(
-                label: Text('Religious'),
-                onSelected: (_) {}),
+                label: const Text('Religious'),
+                onSelected: (_) {},
+              ),
               FilterChip(
-                label: Text('Ancestor'),
-                onSelected: (_) {}),
+                label: const Text('Ancestor'),
+                onSelected: (_) {},
+              ),
             ],
           ),
           const SizedBox(height: 24),

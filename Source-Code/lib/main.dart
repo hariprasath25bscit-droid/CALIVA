@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'screens/calculator_screen.dart';
 
 void main() {
-  // Disable the debug banner
-  debugPaintEnabled = true;
   runApp(const CALIVAApp());
 }
 
@@ -83,7 +79,7 @@ class CALIVAHomeScreen extends StatelessWidget {
         backgroundColor: const Color(0xFF6B4210),
         selectedItemColor: const Color(0xFFD4A853),
         unselectedItemColor: Colors.white,
-        items: const const [
+        items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.calendar_today),
             label: 'Calendar',

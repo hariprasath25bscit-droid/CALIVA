@@ -44,6 +44,16 @@ class HeritageEvent {
     required this.traditions,
   });
 
+  /// Returns the number of days until the event date.
+  ///
+  /// Returns a positive number if the event is in the future,
+  /// zero if the event is today,
+  /// or a negative number if the event has already passed.
+  int daysUntilDate() {
+    final difference = date.difference(DateTime.now());
+    return difference.inDays;
+  }
+
   /// Formats the event date using intl package patterns.
   ///
   /// Returns a human-readable date string based on the [format] parameter:

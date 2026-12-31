@@ -4,6 +4,13 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9635980] - 2026-12-31
+
+- **Commit Message**: `feat: add MyPlanScreen, TaskFormSheet, EmptyStateWidget, dark mode toggle, and compile fixes`
+- **Summary**: Added `MyPlanScreen` with progress summary card, completion checkboxes, strike-through text, and swipe-to-delete with Undo; added `TaskFormSheet` modal bottom sheet for adding/editing tasks; added reusable `EmptyStateWidget`; added dark mode toggle in the home screen app bar; and resolved all compile errors found by `flutter analyze`.
+
+---
+
 ## [59e6518] - 2026-12-31
 
 - **Commit Message**: `feat: add saved screen and calendar screen`

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../provider/statements_provider.dart';
-import '../models/heritage_event.dart';
-import '../models/task_milestone.dart';
+import 'provider/statements_provider.dart';
+import 'screens/calendar_screen.dart';
+import 'screens/saved_screen.dart';
 
 /// Home Screen for CALIVA Application
 /// Features a bottom navigation bar with 4 tabs:
@@ -230,7 +230,7 @@ class _CALIVAHomeState extends State<CALIVAHome>
       backgroundColor: const Color(0xFF6B4210),
       selectedItemColor: Colors.white,
       unselectedItemColor: Colors.white70,
-      items: const const [
+      items: const [
         BottomNavigationBarItem(
           icon: Icon(Icons.explore),
           label: 'Explore',
@@ -271,7 +271,7 @@ class _CALIVAHomeState extends State<CALIVAHome>
               controller: _tabController,
               labelColor: const Color(0xFF6B4210),
               unselectedLabelColor: Colors.grey,
-              tabs: const const [
+              tabs: const [
                 Tab(icon: Icon(Icons.explore), text: 'Explore'),
                 Tab(icon: Icon(Icons.calendar_today), text: 'Calendar'),
                 Tab(icon: Icon(Icons.checklist), text: 'My Plan'),
@@ -283,11 +283,11 @@ class _CALIVAHomeState extends State<CALIVAHome>
           Expanded(
             child: TabBarView(
               controller: _tabController,
-              children: const const [
+              children: const [
                 ExploreTab(),
-                CalendarTab(),
+                CalendarScreen(),
                 MyPlanTab(),
-                SavedTab(),
+                SavedScreen(),
               ],
             ),
           ),

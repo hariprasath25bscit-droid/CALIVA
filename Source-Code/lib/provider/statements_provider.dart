@@ -265,25 +265,34 @@ class StatementsProvider extends ChangeNotifier {
   // JSON Serialization & SharedPreferences Storage
   // ============================================================
 
+  /// Loads both bookmarks and plan tasks from SharedPreferences.
+  Future<void> loadState() async {
+    if (_prefs != null) {
+      await _loadBookmarks();
+      await _loadPlanTasks();
+    }
+  }
+
   /// Saves the current list of plan tasks as JSON strings to SharedPreferences.
   ///
   /// Each task is converted to a Map via [TaskMilestone.toMap()] and then
   /// encoded as a JSON string. The list of JSON strings is stored under the
   /// key [planTasksKey].
   Future<void> _savePlanTasks() async {
-    if (_prefs == null) return;
+    final prefs = _prefs;
+    if (prefs == null) return;
     final jsonStrings =
         _planTasks.map((task) => jsonEncode(task.toMap())).toList();
-    await _prefs!.setStringList(planTasksKey, jsonStrings);
+    await prefs.setStringList(planTasksKey, jsonStrings);
   }
 
   /// Loads the list of plan tasks from SharedPreferences, decoding JSON strings.
   ///
   /// If no saved data exists, initializes an empty list.
   Future<void> _loadPlanTasks() async {
-    if (_prefs == null) return;
-    final jsonStrings =
-        _prefs!.getStringList(planTasksKey) ?? <String>[];
+    final prefs = _prefs;
+    if (prefs == null) return;
+    final jsonStrings = prefs.getStringList(planTasksKey) ?? <String>[];
 
     _planTasks.clear();
     for (final json in jsonStrings) {

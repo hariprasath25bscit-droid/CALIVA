@@ -19,6 +19,11 @@ lib/
 ├── models/
 │   ├── heritage_event.dart  - Cultural event data model
 │   └── task_milestone.dart  - User milestone data model
+├── provider/
+│   └── statements_provider.dart  - State management for filters, bookmarks, and tasks
+├── screens/
+│   ├── calendar_screen.dart  - Monthly calendar grid with events and tasks sections
+│   └── saved_screen.dart     - Bookmarked cultural events list with instant removal
 └── services/
     └── local_storage_service.dart  - SharedPreferences persistence
 

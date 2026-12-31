@@ -261,6 +261,13 @@ class _CALIVAHomeState extends State<CALIVAHome>
         title: const Text('CALIVA - Cultural Calendar'),
         backgroundColor: const Color(0xFF6B4210),
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.search),
+            onPressed: () {},
+            tooltip: 'Search',
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -271,6 +278,7 @@ class _CALIVAHomeState extends State<CALIVAHome>
               controller: _tabController,
               labelColor: const Color(0xFF6B4210),
               unselectedLabelColor: Colors.grey,
+              indicatorColor: const Color(0xFF6B4210),
               tabs: const [
                 Tab(icon: Icon(Icons.explore), text: 'Explore'),
                 Tab(icon: Icon(Icons.calendar_today), text: 'Calendar'),
@@ -293,52 +301,34 @@ class _CALIVAHomeState extends State<CALIVAHome>
           ),
         ],
       ),
-      bottomNavigationBar: _buildBottomNav(),
-    );
-  }
-}
-
-// Tab widget implementations
-class ExploreTab extends StatelessWidget {
-  const ExploreTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Text('Explore Tab Content'),
-    );
-  }
-}
-
-class CalendarTab extends StatelessWidget {
-  const CalendarTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Text('Calendar Tab Content'),
-    );
-  }
-}
-
-class MyPlanTab extends StatelessWidget {
-  const MyPlanTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Text('My Plan Tab Content'),
-    );
-  }
-}
-
-class SavedTab extends StatelessWidget {
-  const SavedTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Text('Saved Tab Content'),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _tabController.index,
+        onTap: (index) {
+          _tabController.animateTo(index);
+        },
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: const Color(0xFF6B4210),
+        selectedItemColor: Colors.white,
+        unselectedItemColor: Colors.white70,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.explore),
+            label: 'Explore',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.calendar_today),
+            label: 'Calendar',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.checklist),
+            label: 'My Plan',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.bookmark),
+            label: 'Saved',
+          ),
+        ],
+      ),
     );
   }
 }

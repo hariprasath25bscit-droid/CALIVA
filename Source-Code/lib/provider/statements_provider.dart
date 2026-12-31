@@ -34,7 +34,7 @@ class StatementsProvider extends ChangeNotifier {
   static const String planTasksKey = 'plan_tasks_json';
 
   /// Key for storing bookmarked event IDs as JSON string in SharedPreferences
-  final String _bookmarksKey = 'bookmarked_event_ids_json';
+  final String bookmarksKey = 'bookmarked_event_ids_json';
 
   /// Creates a [StatementsProvider] with an optional [SharedPreferences] instance.
   ///
@@ -332,12 +332,6 @@ class StatementsProvider extends ChangeNotifier {
   // ============================================================
   // Helper Methods
   // ============================================================
-
-  /// Returns all bookmarked [HeritageEvent]s from a provided full event list.
-  List<HeritageEvent> getBookmarkedEvents(List<HeritageEvent> allEvents) {
-    final bookmarkedIds = _bookmarkedEventIds.where((id) => id.isNotEmpty).toSet();
-    return allEvents.where((event) => bookmarkedIds.contains(event.id)).toList();
-  }
 
   /// Checks if there are any bookmarks saved.
   bool get hasBookmarks => _bookmarkedEventIds.isNotEmpty;

@@ -4,6 +4,7 @@ import 'provider/statements_provider.dart';
 import 'screens/calendar_screen.dart';
 import 'screens/my_plan_screen.dart';
 import 'screens/saved_screen.dart';
+import 'widgets/empty_state_widget.dart';
 
 /// Home Screen for CALIVA Application
 /// Features a bottom navigation bar with 4 tabs:
@@ -13,7 +14,14 @@ import 'screens/saved_screen.dart';
 /// - Saved Tasks/Bookmarks: Bookmarked events and saved tasks
 
 class CALIVAHome extends StatefulWidget {
-  const CALIVAHome({super.key});
+  final bool isDarkMode;
+  final VoidCallback? onToggleDarkMode;
+
+  const CALIVAHome({
+    super.key,
+    this.isDarkMode = false,
+    this.onToggleDarkMode,
+  });
 
   @override
   State<CALIVAHome> createState() => _CALIVAHomeState();
@@ -268,6 +276,15 @@ class _CALIVAHomeState extends State<CALIVAHome>
             onPressed: () {},
             tooltip: 'Search',
           ),
+          IconButton(
+            tooltip: widget.isDarkMode
+                ? 'Switch to light mode'
+                : 'Switch to dark mode',
+            icon: Icon(
+              widget.isDarkMode ? Icons.light_mode : Icons.dark_mode,
+            ),
+            onPressed: widget.onToggleDarkMode,
+          ),
         ],
       ),
       body: Column(
@@ -330,6 +347,19 @@ class _CALIVAHomeState extends State<CALIVAHome>
           ),
         ],
       ),
+    );
+  }
+}
+
+class ExploreTab extends StatelessWidget {
+  const ExploreTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const EmptyStateWidget(
+      icon: Icons.search_off,
+      title: 'No matching events found',
+      message: 'Try searching by event title, category, or region.',
     );
   }
 }

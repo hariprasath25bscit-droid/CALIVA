@@ -14,14 +14,28 @@ void main() {
 
 /// CALIVA - Cultural Calendar Application
 /// A warm heritage-inspired Material 3 app for cultural calendar management
-class CALIVAApp extends StatelessWidget {
+class CALIVAApp extends StatefulWidget {
   const CALIVAApp({super.key});
+
+  @override
+  State<CALIVAApp> createState() => _CALIVAAppState();
+}
+
+class _CALIVAAppState extends State<CALIVAApp> {
+  bool _isDarkMode = false;
+
+  void _toggleDarkMode() {
+    setState(() {
+      _isDarkMode = !_isDarkMode;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'CALIVA - Cultural Calendar',
       debugShowCheckedModeBanner: false, // Disable debug banner
+      themeMode: _isDarkMode ? ThemeMode.dark : ThemeMode.light,
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
@@ -37,7 +51,23 @@ class CALIVAApp extends StatelessWidget {
           elevation: 0,
         ),
       ),
-      home: const CALIVAHome(),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF6B4210),
+          secondary: const Color(0xFFD4A853),
+          brightness: Brightness.dark,
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF3E260A),
+          foregroundColor: Colors.white,
+          elevation: 0,
+        ),
+      ),
+      home: CALIVAHome(
+        isDarkMode: _isDarkMode,
+        onToggleDarkMode: _toggleDarkMode,
+      ),
     );
   }
 }

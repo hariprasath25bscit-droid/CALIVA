@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../models/task_milestone.dart';
 import '../provider/statements_provider.dart';
+import '../widgets/empty_state_widget.dart';
+import '../widgets/task_form_sheet.dart';
 
 /// Displays user-created tasks/milestones with a progress summary card at the top,
 /// completion checkboxes with strike-through text for finished items, and
@@ -21,6 +23,21 @@ class MyPlanScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5EDE3),
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: const Color(0xFF6B4210),
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.add),
+        label: const Text('Add Task'),
+        onPressed: () {
+          TaskFormSheet.show(
+            context,
+            onSave: (task) {
+              provider.addTask(task);
+              provider.saveState();
+            },
+          );
+        },
+      ),
       body: Column(
         children: [
           Padding(
@@ -42,6 +59,16 @@ class MyPlanScreen extends StatelessWidget {
                       final task = tasks[index];
                       return _DismissibleTaskCard(
                         task: task,
+                        onTap: () {
+                          TaskFormSheet.show(
+                            context,
+                            existingTask: task,
+                            onSave: (updatedTask) {
+                              provider.editTask(updatedTask);
+                              provider.saveState();
+                            },
+                          );
+                        },
                         onToggleComplete: (value) {
                           provider.markTaskComplete(task.id, value: value);
                           provider.saveState();
@@ -79,38 +106,11 @@ class MyPlanScreen extends StatelessWidget {
   }
 
   Widget _buildEmptyState() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: const [
-            Icon(
-              Icons.checklist,
-              size: 72,
-              color: Color(0xFFD4A853),
-            ),
-            SizedBox(height: 16),
-            Text(
-              'No plan tasks yet',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF2D1B00),
-              ),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'Add cultural event milestones or personal reminders to track your progress here.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                color: Color(0xFF6B4210),
-              ),
-            ),
-          ],
-        ),
-      ),
+    return const EmptyStateWidget(
+      icon: Icons.checklist,
+      title: 'No plan tasks yet',
+      message:
+          'Add cultural event milestones or personal reminders to track your progress here.',
     );
   }
 }
@@ -247,11 +247,13 @@ class _SummaryStat extends StatelessWidget {
 
 class _DismissibleTaskCard extends StatelessWidget {
   final TaskMilestone task;
+  final VoidCallback onTap;
   final ValueChanged<bool?> onToggleComplete;
   final VoidCallback onDelete;
 
   const _DismissibleTaskCard({
     required this.task,
+    required this.onTap,
     required this.onToggleComplete,
     required this.onDelete,
   });
@@ -300,6 +302,7 @@ class _DismissibleTaskCard extends StatelessWidget {
           ),
         ),
         child: ListTile(
+          onTap: onTap,
           leading: Checkbox(
             value: task.isCompleted,
             activeColor: const Color(0xFF6B4210),

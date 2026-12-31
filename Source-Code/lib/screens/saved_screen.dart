@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../data/calendar_events.dart';
 import '../models/heritage_event.dart';
 import '../provider/statements_provider.dart';
+import '../widgets/empty_state_widget.dart';
 
 /// Displays all bookmarked cultural events.
 /// Updates immediately whenever a bookmark is removed.
@@ -97,38 +98,10 @@ class SavedScreen extends StatelessWidget {
   }
 
   Widget _buildEmptyState() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: const [
-            Icon(
-              Icons.bookmark_border,
-              size: 72,
-              color: Color(0xFFD4A853),
-            ),
-            SizedBox(height: 16),
-            Text(
-              'No bookmarked events yet',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF2D1B00),
-              ),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'Tap the bookmark icon on any cultural event to save it here.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                color: Color(0xFF6B4210),
-              ),
-            ),
-          ],
-        ),
-      ),
+    return const EmptyStateWidget(
+      icon: Icons.bookmark_border,
+      title: 'No bookmarked events yet',
+      message: 'Tap the bookmark icon on any cultural event to save it here.',
     );
   }
 }

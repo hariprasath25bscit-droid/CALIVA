@@ -79,6 +79,21 @@ class HeritageEvent {
   /// Returns `true` if the event date is before now, `false` otherwise.
   bool get isDatePast => date.isBefore(DateTime.now());
 
+  /// Returns the season of the event based on the event date.
+  ///
+  /// Northern Hemisphere seasons:
+  /// - Spring: March-May
+  /// - Summer: June-August
+  /// - Autumn: September-November
+  /// - Winter: December-February
+  String get eventSeason {
+    final month = date.month;
+    if (month >= 3 && month <= 5) return 'Spring';
+    if (month >= 6 && month <= 8) return 'Summer';
+    if (month >= 9 && month <= 11) return 'Autumn';
+    return 'Winter';
+  }
+
   /// Converts this [HeritageEvent] to a [Map] for storage or transmission.
   ///
   /// The returned map contains all fields including the [traditions] list.

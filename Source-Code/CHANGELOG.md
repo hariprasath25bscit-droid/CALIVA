@@ -4,6 +4,13 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0719129] - 2026-12-31
+
+- **Commit Message**: `docs: generate complete project README and clean up analyzer warnings`
+- **Summary**: Cleaned up unused legacy methods in `home_screen.dart`, removed unnecessary `!` assertions in `statements_provider.dart`, verified 4/4 passing widget tests, and generated a complete root `README.md` with all five required sections and a Mermaid technical flow diagram.
+
+---
+
 ## [9635980] - 2026-12-31
 
 - **Commit Message**: `feat: add MyPlanScreen, TaskFormSheet, EmptyStateWidget, dark mode toggle, and compile fixes`

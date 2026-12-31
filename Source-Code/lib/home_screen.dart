@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'provider/statements_provider.dart';
 import 'screens/calendar_screen.dart';
+import 'screens/my_plan_screen.dart';
 import 'screens/saved_screen.dart';
 
 /// Home Screen for CALIVA Application
@@ -294,7 +295,7 @@ class _CALIVAHomeState extends State<CALIVAHome>
               children: const [
                 ExploreTab(),
                 CalendarScreen(),
-                MyPlanTab(),
+                MyPlanScreen(),
                 SavedScreen(),
               ],
             ),

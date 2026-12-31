@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../provider/statements_provider.dart';
+import '../models/heritage_event.dart';
+import '../widgets/event_card.dart';
 
 /// Home Screen for CALIVA Application
 /// Features a bottom navigation bar with 4 tabs:
@@ -93,20 +95,20 @@ class _CALIVAHomeState extends State<CALIVAHome>
         backgroundColor: const Color(0xFF6B4210),
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.white70,
-        items: [
-          const BottomNavigationBarItem(
+        items: const [
+          BottomNavigationBarItem(
             icon: Icon(Icons.explore),
             label: 'Explore',
           ),
-          const BottomNavigationBarItem(
+          BottomNavigationBarItem(
             icon: Icon(Icons.calendar_today),
             label: 'Calendar',
           ),
-          const BottomNavigationBarItem(
+          BottomNavigationBarItem(
             icon: Icon(Icons.checklist),
             label: 'My Plan',
           ),
-          const BottomNavigationBarItem(
+          BottomNavigationBarItem(
             icon: Icon(Icons.bookmark),
             label: 'Saved',
           ),

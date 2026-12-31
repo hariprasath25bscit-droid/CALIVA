@@ -74,6 +74,11 @@ class HeritageEvent {
     throw ArgumentError('Cannot parse date from: $date');
   }
 
+  /// Checks if the event date has passed.
+  ///
+  /// Returns `true` if the event date is before now, `false` otherwise.
+  bool get isDatePast => date.isBefore(DateTime.now());
+
   /// Converts this [HeritageEvent] to a [Map] for storage or transmission.
   ///
   /// The returned map contains all fields including the [traditions] list.

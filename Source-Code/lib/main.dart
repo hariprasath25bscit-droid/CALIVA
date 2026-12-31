@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'home_screen.dart';
+import 'provider/statements_provider.dart';
 
 void main() {
-  runApp(const CALIVAApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => StatementsProvider(),
+      child: const CALIVAApp(),
+    ),
+  );
 }
 
 /// CALIVA - Cultural Calendar Application
@@ -29,7 +37,7 @@ class CALIVAApp extends StatelessWidget {
           elevation: 0,
         ),
       ),
-      home: const CALIVAHomeScreen(),
+      home: const CALIVAHome(),
     );
   }
 }

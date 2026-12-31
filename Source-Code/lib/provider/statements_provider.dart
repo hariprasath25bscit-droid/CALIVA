@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../models/heritage_event.dart';
-import '../../models/task_milestone.dart';
+import '../models/heritage_event.dart';
+import '../models/task_milestone.dart';
 
 /// Statement Management Provider
 /// Manages cultural events search queries, category filters, bookmarks,
@@ -299,25 +299,29 @@ class StatementsProvider extends ChangeNotifier {
 
   /// Saves the current list of bookmarked event IDs as a JSON string to SharedPreferences.
   ///
-   The list of IDs is encoded as a JSON array and stored under the key
-  [bookmarksKey].
+  /// The list of IDs is encoded as a JSON array and stored under the key
+  /// [_bookmarksKey].
   Future<void> _saveBookmarks() async {
     if (_prefs == null) return;
     final jsonString = jsonEncode(_bookmarkedEventIds);
-    await _prefs!.setString(bookmarksKey, jsonString);
+    await _prefs!.setString(_bookmarksKey, jsonString);
   }
 
   /// Loads the list of bookmarked event IDs from SharedPreferences by decoding
   /// the stored JSON string.
   Future<void> _loadBookmarks() async {
     if (_prefs == null) return;
-    final jsonString = _prefs!.getString(bookmarksKey);
+    final jsonString = _prefs!.getString(_bookmarksKey);
 
     if (jsonString != null) {
       try {
-        final Map<String, dynamic> map = jsonDecode(jsonString) as Map<String, dynamic>;
-        _bookmarkedEventIds
-            .addAll(List<String>.from(map['eventIds'] as List? ?? []));
+        final decoded = jsonDecode(jsonString);
+        if (decoded is List) {
+          _bookmarkedEventIds.addAll(decoded.cast<String>());
+        } else if (decoded is Map<String, dynamic>) {
+          _bookmarkedEventIds
+              .addAll(List<String>.from(decoded['eventIds'] as List? ?? []));
+        }
       } catch (e) {
         // Skip malformed data
       }
